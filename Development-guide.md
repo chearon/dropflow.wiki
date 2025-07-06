@@ -2,6 +2,15 @@
 
 # Local development
 
+## Project setup
+
+Dropflow uses [Bun](https://bun.sh) for package management.
+
+```
+bun install
+```
+
+If you want to change C/C++, you'll also need to install [Zig 0.14](https://ziglang.org/download/).
 
 ## Making changes
 
@@ -12,7 +21,7 @@ This describes a typical terminal setup for making changes and getting quick fee
 Outputs `src/**/*.js` and `examples/**/*.js` from their associated `*.ts` files.
 
 ```
-tsc --watch
+bunx tsc --watch
 ```
 
 #### Tests (terminal 2)
@@ -26,7 +35,7 @@ bunx mocha --watch test/ci.js
 #### Playground (terminal 2 or 3)
 
 ```
-vite
+bunx vite
 ```
 
 ## Changing other types of files
@@ -39,7 +48,7 @@ The other 3 types of files are run more rarely, so their output is tracked in gi
 Outputs `src/parse-css.js` from the `.pegjs` file.
 
 ```
-peggy --format es src/parse-css.pegjs
+bunx peggy --format es src/parse-css.pegjs
 ```
 
 #### Generated files
@@ -63,5 +72,5 @@ zig build
 The files that are distributed in NPM consist of the .js files, .d.ts files, and dropflow.wasm. To direct `tsc` to do that, the command is:
 
 ```
-tsc -p tsconfig.npm.json
+bunx tsc -p tsconfig.npm.json
 ```
