@@ -22,10 +22,8 @@ bunx tsc --watch
 
 #### Tests (terminal 2)
 
-TODO This actually doesn't work yet: https://github.com/mochajs/mocha/issues/4374. Need to migrate to Jest or something.
-
 ```
-bunx mocha --watch test/ci.js
+bunx mocha --parallel --watch test/ci.js
 ```
 
 #### Playground (terminal 2 or 3)
