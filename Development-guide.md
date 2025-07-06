@@ -1,7 +1,5 @@
 **NOTE: this describes the new, WIP build, not the current way to do things!**
 
-# Local development
-
 Dropflow uses [Bun](https://bun.sh) for package management.
 
 ```
