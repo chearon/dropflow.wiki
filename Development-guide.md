@@ -2,8 +2,6 @@
 
 # Local development
 
-## Project setup
-
 Dropflow uses [Bun](https://bun.sh) for package management.
 
 ```
@@ -18,7 +16,7 @@ This describes a typical terminal setup for making changes and getting quick fee
 
 #### TypesScript files (terminal 1)
 
-Outputs `src/**/*.js` and `examples/**/*.js` from their associated `*.ts` files.
+Outputs `dist/src/**/*.js` and `dist/examples/**/*.js` from their associated `*.ts` files.
 
 ```
 bunx tsc --watch
@@ -45,10 +43,10 @@ The other 3 types of files are run more rarely, so their output is tracked in gi
 
 #### CSS parser
 
-Outputs `src/parse-css.js` from the `.pegjs` file.
+Outputs `dist/src/parse-css.js` from the `.pegjs` file.
 
 ```
-bunx peggy --format es src/parse-css.pegjs
+bunx peggy --format es src/parse-css.pegjs -o dist/src/parse-css.js
 ```
 
 #### Generated files
@@ -61,7 +59,7 @@ bun gen.js help
 
 #### C/C++ dependencies
 
-Make sure you're using Zig 0.14. This outputs `wasm/dropflow.wasm` from `src/dropflow.cc`, `gen/*.cc`, `gen/*.c`, and the dependencies in `build.zig.zon`.
+Make sure you're using Zig 0.14. This outputs `dist/dropflow.wasm` from `src/dropflow.cc`, `gen/*.cc`, `gen/*.c`, and the dependencies in `build.zig.zon`.
 
 ```
 zig build
