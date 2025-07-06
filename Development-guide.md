@@ -64,11 +64,3 @@ Make sure you're using Zig 0.14. This outputs `dist/dropflow.wasm` from `src/dro
 ```
 zig build
 ```
-
-# Publishing
-
-The files that are distributed in NPM consist of the .js files, .d.ts files, and dropflow.wasm. To direct `tsc` to do that, the command is:
-
-```
-bunx tsc -p tsconfig.npm.json
-```
