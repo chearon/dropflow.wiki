@@ -8,41 +8,112 @@ bun install
 
 If you want to change C/C++, you'll also need to install [Zig 0.14](https://ziglang.org/download/).
 
-## Making changes
+## Developing locally
 
-This describes a typical terminal setup for making changes and getting quick feedback.
+You can use a single command to run tests, run the examples, or the load the playground website. TypeScript files in `src` are loaded directly
 
-#### TypesScript files (terminal 1)
-
-Outputs `dist/src/**/*.js` and `dist/examples/**/*.js` from their associated `*.ts` files.
-
-```
-bunx tsc --watch
-```
-
-#### Tests (terminal 2)
+<table>
+  <th> Command <th> What is it <th> Notes
+  <tr>
+<td>
 
 ```
-bunx mocha --parallel --watch test/ci.js
+bun run tsc
 ```
 
-#### Playground (terminal 2 or 3)
+</td>
+<td>Checks types and outputs to <code>dist</code></td>
+<td></td>
+</tr>
+
+  <tr>
+<td>
 
 ```
-bunx vite
+bun run playground
 ```
+
+</td>
+<td>Starts the playground server</td>
+<td></td>
+</tr>
+
+  <tr>
+<td>
+
+```
+bun run test
+```
+
+</td>
+<td>Runs the tests</td>
+<td></td>
+</tr>
+<tr>
+<td>
+
+```
+bun run test:watch
+```
+
+</td>
+<td>Runs the tests with watch mode enabled</td>
+<td></td>
+</tr>
+<tr>
+<td>
+
+```bash
+bun --condition=typescript examples/rtl-1.ts
+```
+
+</td>
+<td>Runs an example</td>
+<td> Resulting files are output in the same directory (<code>examples</code>).</td>
+</tr>
+</table>
+
+
+## The dist folder
+
+Dropflow is distributed to NPM with JS and .d.ts files in the dist folder. To run tests before publishing or to debug any issues that might arise from this slightly different transformation, use the following commands.
+
+<table>
+  <th> Command <th> What is it <th> Notes
+  <tr>
+<td>
+
+```
+bun run test:dist
+```
+
+</td>
+<td>Runs the tests, but using the <code>dist</colder> folder (JS)</td>
+<td></td>
+</tr>
+<tr>
+<td>
+
+```bash
+bun --condition=typescript dist/examples/rtl-1.js
+```
+
+</td>
+<td>Runs an example, but using the <code>dist</code> folder</td>
+<td>Resulting files go in <code>dist/examples</code>.</td>
+</tr>
+</table>
 
 ## Changing other types of files
 
 The other 3 types of files are run more rarely, so their output is tracked in git for convenience, and they're only run as needed.
-
 
 #### CSS parser
 
 Outputs `dist/src/parse-css.js` from the `.pegjs` file.
 
 ```
-bunx peggy --format es src/parse-css.pegjs -o dist/src/parse-css.js
+bun run buildcssparser
 ```
 
 #### Generated files
