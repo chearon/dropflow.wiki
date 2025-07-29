@@ -42,22 +42,6 @@ bun run test:watch
 bun --condition=typescript examples/rtl-1.ts
 ```
 
-## The dist folder
-
-Dropflow is distributed to NPM with JS and .d.ts files in the dist folder. To run tests before publishing or to debug any issues that might arise from this slightly different transformation, use the following commands.
-
-#### Run the tests from the `dist` folder (JS)
-
-```
-bun run test:dist
-```
-
-#### Run an example from the `dist` folder (JS)
-
-```bash
-bun --condition=typescript dist/examples/rtl-1.js
-```
-
 ## Changing other types of files
 
 The other 3 types of files are run more rarely, so their output is tracked in git for convenience, and they're only run as needed.
@@ -84,4 +68,20 @@ Make sure you're using Zig 0.14. This outputs `dist/dropflow.wasm` from `src/dro
 
 ```
 zig build
+```
+
+## The dist folder
+
+Dropflow is distributed to NPM with JS and .d.ts files in the dist folder. To run tests before publishing or to debug any issues that might arise from this slightly different transformation, use the following commands.
+
+#### Run the tests from the `dist` folder (JS)
+
+```
+bun run test:dist
+```
+
+#### Run an example from the `dist` folder (JS)
+
+```bash
+bun --condition=typescript dist/examples/rtl-1.js
 ```
