@@ -1,9 +1,9 @@
 **NOTE: this describes the new, WIP build, not the current way to do things!**
 
-Dropflow uses [Bun](https://bun.sh) for package management.
+After cloning, install the dev packages.
 
 ```
-bun install
+npm install
 ```
 
 If you want to change C/C++, you'll also need to install [Zig 0.14](https://ziglang.org/download/).
@@ -15,31 +15,31 @@ The following commands work out of the `src/` directory. Each one of them is a s
 #### Check types and output to `dist/`
 
 ```
-bun run tsc
+npm run tsc
 ```
 
 #### Start a live playground server
 
 ```
-bun run playground
+npm run playground
 ```
 
 #### Run the tests
 
 ```
-bun run test
+npm run test
 ```
 
 #### Run the tests with watch mode enabled
 
 ```
-bun run test:watch
+npm run test:watch
 ```
 
 #### Run an example (output goes in the same directory)
 
 ```bash
-bun --condition=typescript examples/rtl-1.ts
+node -C typescript examples/rtl-1.ts
 ```
 
 ## Changing other types of files
@@ -51,7 +51,7 @@ The other 3 types of files are run more rarely, so their output is tracked in gi
 Outputs `dist/src/parse-css.js` from the `.pegjs` file.
 
 ```
-bun run buildcssparser
+npm run buildcssparser
 ```
 
 #### Generated files
@@ -59,7 +59,7 @@ bun run buildcssparser
 Use `gen.js` to update files in `gen/`. These are Unicode tries and various character databases. To see available commands, run:
 
 ```
-bun gen.js help
+node gen.js help
 ```
 
 #### C/C++ dependencies
@@ -77,11 +77,11 @@ Dropflow is distributed to NPM with JS and .d.ts files in the dist folder. To ru
 #### Run the tests from the `dist` folder (JS)
 
 ```
-bun run test:dist
+npm run test:dist
 ```
 
 #### Run an example from the `dist` folder (JS)
 
 ```bash
-bun --condition=typescript dist/examples/rtl-1.js
+node dist/examples/rtl-1.js
 ```
