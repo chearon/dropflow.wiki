@@ -44,7 +44,7 @@ node -C typescript examples/rtl-1.ts
 
 ## Changing other types of files
 
-Some of the files in dropflow are generated from other files in the repo. The generated files are tracked in git because they're changed rarely. When you do need to make changes to these types of files, you'll need to run the appropriate command.
+Some of the files in dropflow are generated from other files in the repo. The generated files are tracked in git because they're changed rarely. When you do need to make changes to these files, you'll need to run the appropriate command.
 
 #### CSS parser
 
