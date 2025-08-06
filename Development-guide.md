@@ -44,17 +44,17 @@ node -C typescript examples/rtl-1.ts
 
 ## Changing other types of files
 
-The other 3 types of files are run more rarely, so their output is tracked in git for convenience, and they're only run as needed.
+Some of the files in dropflow are generated from other files in the repo. The generated files are tracked in git because they're changed rarely. When you do need to make changes to these types of files, you'll need to run the appropriate command.
 
 #### CSS parser
 
-Outputs `dist/src/parse-css.js` from the `.pegjs` file.
+Outputs `src/parse-css.js` from the `.pegjs` file.
 
 ```
 npm run buildcssparser
 ```
 
-#### Generated files
+#### Unicode and font databases
 
 Use `gen.js` to update files in `gen/`. These are Unicode tries and various character databases. To see available commands, run:
 
