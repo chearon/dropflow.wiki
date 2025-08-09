@@ -1,5 +1,3 @@
-**NOTE: this describes the new, WIP build, not the current way to do things!**
-
 After cloning, install the dev packages.
 
 ```
